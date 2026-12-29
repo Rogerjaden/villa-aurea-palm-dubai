@@ -1,0 +1,10 @@
+{
+  "name": "villa-aurea-palm-dubai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3-layer architectural showcase for Villa Aurea — Palm Leaves, Dubai (AED 495M)",
+  "scripts": {
+    "dev": "node server.mjs"
+  }
+}

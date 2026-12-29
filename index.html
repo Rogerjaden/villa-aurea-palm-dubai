@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villa Aurea — Palm Frond N · Dubai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" data-view="estate">
+    <!-- Top Brand HUD -->
+    <header class="hud-top">
+      <div class="brand" data-action="home" role="button" tabindex="0" aria-label="Return to Villa Aurea exterior">
+        <span class="brand-mark" aria-hidden="true">VA</span>
+        <div>
+          <div class="brand-name">VILLA AUREA</div>
+          <div class="brand-sub">PALM LEAVES · DUBAI</div>
+        </div>
+      </div>
+
+      <nav class="hud-nav" aria-label="Quick level navigation">
+        <button type="button" data-jump="sky">SKY SUITE</button>
+        <button type="button" data-jump="main">MAIN PAVILION</button>
+        <button type="button" data-jump="spa">FOREST SPA</button>
+        <button type="button" data-jump="auto">AUTO GALLERY</button>
+      </nav>
+
+      <div class="hud-actions">
+        <button type="button" class="btn-ghost hud-back" data-action="back">← Back</button>
+        <button type="button" class="btn-brass" data-action="inquire">PRIVATE SHOWING</button>
+      </div>
+    </header>
+
+    <!-- Layer 1: Real Twilight Exterior Elevation + Interactive SVG Architectural Zones -->
+    <section id="estateLayer" class="layer">
+      <div id="estatePlane" class="plane">
+        <img id="estateImg" src="assets/photos/ext_rear_twilight.jpg" alt="Villa Aurea beachfront estate on the Palm Leaves in Dubai at twilight" draggable="false" />
+        <svg id="zones" viewBox="0 0 2560 1708" preserveAspectRatio="none" aria-label="Interactive estate levels"></svg>
+        <div id="zonePins"></div>
+      </div>
+    </section>
+
+    <!-- Layer 2: Photorealistic Isometric Cutaway Dollhouse + Room Hotspots -->
+    <section id="unitLayer" class="layer hidden">
+      <div id="unitPlane" class="plane">
+        <img id="unitImg" alt="Villa Aurea isometric cutaway floorplan" draggable="false" />
+        <div id="dots"></div>
+      </div>
+    </section>
+
+    <!-- Layer 3: Authentic High-Resolution Room Photography -->
+    <section id="roomLayer" class="layer hidden">
+      <div id="roomPlane" class="plane">
+        <img id="roomImg" alt="Villa Aurea signature interior view" draggable="false" />
+      </div>
+      <div id="roomCaption" class="room-caption" aria-live="polite">
+        <span class="rc-badge">PALM LEAVES · DUBAI</span>
+        <span id="rcText"></span>
+      </div>
+    </section>
+
+    <!-- Pre-rendered Video Fly-through Overlay (optional) -->
+    <video id="clip" class="hidden" muted playsinline preload="auto"></video>
+    <div id="flash" aria-hidden="true"></div>
+
+    <!-- Hover Level Tooltip -->
+    <aside id="levelTag" role="status" aria-live="polite">
+      <div class="ft-head">
+        <span class="ft-label" id="ftLevel">Level 4</span>
+        <span id="ftNum">04</span>
+      </div>
+      <div id="ftType" class="ft-type">Primary Sky Suite</div>
+      <div id="ftSpec" class="ft-spec">Retractable Stargazing Roof · 4 Spaces</div>
+      <div class="ft-foot">
+        <span id="ftStatus" class="pill">Private Offering · AED 495M</span>
+        <button id="ftEnter" type="button" class="ft-enter">Enter level →</button>
+      </div>
+    </aside>
+
+    <!-- Level Side Panel -->
+    <aside id="unitPanel" aria-hidden="true">
+      <button type="button" class="panel-back" data-action="back">← Estate Exterior</button>
+      <div id="pEyebrow" class="p-eyebrow">Level 4 · Primary Wing</div>
+      <h1 id="pTitle" class="p-title">Primary Sky Suite</h1>
+      <div id="pPrice" class="p-price">AED 495,000,000 Estate</div>
+      <div id="pSpecs" class="p-specs"></div>
+      <p id="pCopy" class="p-copy"></p>
+      <div class="p-rooms-label">Explore Real Spaces</div>
+      <div id="pRooms" class="p-rooms"></div>
+      <button type="button" class="btn-brass p-cta" data-action="inquire">Request Private Showing &amp; Dossier</button>
+    </aside>
+
+    <!-- Room Bottom Navigation Bar -->
+    <nav id="roomBar" aria-hidden="true" aria-label="Room navigation">
+      <button type="button" class="rb-back" data-action="back">← Level Plan</button>
+      <div class="rb-meta">
+        <div id="rbFloor" class="rb-floor">Level 4 · Primary Sky Suite</div>
+        <div id="rbRoom" class="rb-room">Primary Suite</div>
+      </div>
+      <div id="rbChips" class="rb-chips"></div>
+      <button type="button" id="rbAlt" class="rb-alt hidden" title="Switch alternate real view">Alternate View</button>
+    </nav>
+
+    <!-- Estate Overview Summary Pill (Exterior only) -->
+    <div class="estate-meta" aria-label="Property summary">
+      <div class="em-price">AED 495,000,000</div>
+      <div class="em-specs">8 Beds · 20 Baths · 53,220 SF Plot · Palm Leaves, Dubai</div>
+    </div>
+
+    <!-- Footer Hint -->
+    <footer class="hud-hint">
+      <span id="hintText">Hover an architectural wing to inspect · Click to enter cutaway</span>
+      <span class="hint-sep">·</span>
+      <span>ESC to step back</span>
+    </footer>
+
+    <!-- Private Showing Inquiry Modal -->
+    <div id="inquireModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-backdrop" data-action="close-modal"></div>
+      <div class="modal-card">
+        <button type="button" class="modal-close" data-action="close-modal" aria-label="Close inquiry form">✕</button>
+        <div class="m-eyebrow">Aurelia Private Estates · Exclusive Offering</div>
+        <h2 id="modalTitle" class="m-title">Villa Aurea · Frond N</h2>
+        <p class="m-sub">AED 495,000,000 · Palm Leaves, Palm Jumeirah, Dubai · Studio Al-Rayan Architecture</p>
+
+        <div class="m-agents">
+          <div class="m-agent"><strong>Nadia Al-Mansoor</strong><span>+971 4 000 0140 · Private Advisory</span></div>
+          <div class="m-agent"><strong>Tariq Haddad</strong><span>+971 4 000 0141 · Waterfront Desk</span></div>
+          <div class="m-agent"><strong>Elena Rostova</strong><span>+971 4 000 0142 · International Clients</span></div>
+          <div class="m-agent"><strong>Omar Al-Suwaidi</strong><span>+971 4 000 0143 · Family Office</span></div>
+        </div>
+
+        <form id="inquireForm" class="m-form">
+          <div class="m-row">
+            <input type="text" name="name" placeholder="Full Name" required />
+            <input type="email" name="email" placeholder="Private Email" required />
+          </div>
+          <div class="m-row">
+            <input type="tel" name="phone" placeholder="Phone Number" />
+            <select name="interest" aria-label="Showing preference">
+              <option value="private-showing">In-Person Private Showing</option>
+              <option value="dossier">Architectural Dossier &amp; Floor Plans</option>
+              <option value="broker">Broker / Family Office Preview</option>
+            </select>
+          </div>
+          <textarea name="notes" rows="2" placeholder="Preferred dates or notes (proof of funds required for private tours)"></textarea>
+          <button type="submit" class="btn-brass m-submit">Request Private Appointment</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Custom Pointer -->
+    <div id="cursor" aria-hidden="true"></div>
+  </div>
+
+  <script src="clips.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
