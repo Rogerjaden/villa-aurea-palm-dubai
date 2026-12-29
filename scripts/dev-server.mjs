@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const PORT = Number(process.env.PORT || 4173);
-const ROOT = path.resolve(import.meta.dirname);
+const ROOT = path.resolve(import.meta.dirname, "..");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
