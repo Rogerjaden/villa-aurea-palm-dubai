@@ -516,7 +516,7 @@
   function buildUnitUI(lvl) {
     $('#pEyebrow').textContent = lvl.eyebrow;
     $('#pTitle').textContent = lvl.name;
-    $('#pPrice').textContent = `AED 495,000,000 · ${lvl.badge}`;
+    $('#pPrice').textContent = lvl.badge;
     $('#pSpecs').innerHTML = lvl.specs.map(([val, lbl]) => `<div><strong>${val}</strong><span>${lbl}</span></div>`).join('');
     $('#pCopy').textContent = lvl.copy;
     const list = $('#pRooms');
